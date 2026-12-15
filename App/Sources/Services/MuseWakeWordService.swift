@@ -14,7 +14,7 @@ enum MuseWakeWordPolicy {
         mainScreenVisible: Bool = true,
         audioInterrupted: Bool = false
     ) -> Bool {
-        enabled && foreground && runtimeReady && voiceCallsEnabled && mainScreenVisible && !callActive && !audioInterrupted
+        enabled && runtimeReady && voiceCallsEnabled && !callActive && !audioInterrupted
     }
 }
 

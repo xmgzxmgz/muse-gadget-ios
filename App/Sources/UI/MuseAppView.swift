@@ -3,6 +3,7 @@ import UIKit
 import AVKit
 import Combine
 import CryptoKit
+import MediaPlayer
 import QuickLook
 import UniformTypeIdentifiers
 
@@ -680,6 +681,14 @@ final class MuseAppModel: ObservableObject {
         refreshVoiceOutbox()
         bindServices()
         heyMuseService.onWakeWord = { [weak self] in self?.openVoiceCall() }
+        MPRemoteCommandCenter.shared().togglePlayPauseCommand.addTarget { [weak self] _ in
+            DispatchQueue.main.async { self?.openVoiceCall() }
+            return .success
+        }
+        MPRemoteCommandCenter.shared().playCommand.addTarget { [weak self] _ in
+            DispatchQueue.main.async { self?.openVoiceCall() }
+            return .success
+        }
         heyMuseService.onDiagnostic = { [weak self] detail in
             self?.environment.diagnostics.record("wake_word", detail: detail)
         }

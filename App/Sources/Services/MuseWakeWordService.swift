@@ -246,7 +246,7 @@ final class MuseWakeWordService: ObservableObject {
             guard MuseAudioSessionCoordinator.shared.canActivate(kind: .wakeWord) else { return }
             try MuseAudioSessionCoordinator.shared.acquire(id: audioLeaseID, kind: .wakeWord, activate: true) {
                 let session = AVAudioSession.sharedInstance()
-                try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .palAllowBluetoothHFP])
+                try session.setCategory(.playAndRecord, mode: .default, options: [.palAllowBluetoothHFP])
             }
             captureSessionActive = true
             let input = engine.inputNode
